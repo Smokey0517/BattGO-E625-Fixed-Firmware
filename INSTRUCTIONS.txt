@@ -1,0 +1,74 @@
+========================================================================
+ ISDT E625 - CUSTOM FIRMWARE
+ Custom button mapping + ranges (based on factory firmware v1.1.0.16)
+========================================================================
+
+WHAT THIS FIRMWARE DOES
+-----------------------
+ Button mapping (VIFLY WhoopStor 3 style):
+   START/STOP button : short press = change CURRENT    long press = start/stop
+   ADJUST button     : short press = change VOLTAGE     long press = mute (silent)
+ Voltage options : 3.85 V and 4.35 V (toggle)
+ Current options : 0.3 A to 1.0 A in 0.1 A steps (wraps 1.0 -> 0.3)
+ Power-on        : remembers the last voltage/current you charged with
+
+WHAT'S IN THIS FOLDER  (keep all of these together)
+---------------------------------------------------
+ ISD Go.exe                - the updater (reads the firmware sitting beside it)
+ Newtonsoft.Json.dll       - required by the updater
+ ISD Go.exe.config         - required by the updater
+ Firmware.fwd              - the custom firmware
+ REVERT_stock_Firmware.fwd - the untouched factory firmware (to undo)
+ INSTRUCTIONS.txt          - this file
+
+ (This updater is ISDT's own "ISD Go" with its internet-download disabled, so
+ it flashes the Firmware.fwd that sits next to it instead of downloading one.
+ Nothing else about it is changed. Requires .NET Framework 4.8, which is on
+ Windows 10/11 by default.)
+
+========================================================================
+ HOW TO FLASH
+========================================================================
+ 1. Keep every file in this folder together - do not move them apart.
+ 2. Double-click  ISD Go.exe  (open it directly, not via a shortcut).
+       - If Windows shows "Windows protected your PC", click
+         "More info" -> "Run anyway".
+ 3. Leave the internet connected. Plug the E625 into the computer with a
+    USB-C cable.
+ 4. Start the update the normal way (Check for updates / Update).
+       - If it reports the charger is already up to date, use the
+         repair / update prompt - that flashes the local file too.
+ 5. Watch the charger's screen: it shows update progress, verifies, and
+    reboots into the new firmware. Done.
+
+========================================================================
+ BENCH TEST BEFORE USING A REAL BATTERY
+========================================================================
+ This firmware sets charge voltage and current, so check it first:
+ 1. Power the charger from USB-C with NO battery connected.
+ 2. Confirm it boots showing 4.35 V and 0.6 A.
+ 3. Short-press ADJUST: voltage toggles 4.35 V <-> 3.85 V.
+ 4. Short-press START/STOP: current steps 0.6 -> 0.7 ... 1.0 -> 0.3.
+ 5. Long-press ADJUST (~1 s): mute toggles.
+ 6. Long-press START/STOP (~1 s): starts a charge (use a 1S cell or a load
+    on a port) and stops on a second long-press. Confirm it charges to the
+    set voltage and stops there.
+ 7. Only then charge 1S cells you can afford to lose, in a fire-safe place,
+    supervised.
+
+========================================================================
+ REVERT TO FACTORY FIRMWARE
+========================================================================
+ 1. Delete (or rename) "Firmware.fwd" in this folder.
+ 2. Rename "REVERT_stock_Firmware.fwd" to  Firmware.fwd .
+ 3. Double-click ISD Go.exe and flash again.
+
+========================================================================
+ NOTES
+========================================================================
+ - MCU: WCH CH58x (RISC-V). Only the charger's app region is flashed; its
+   bootloader is never touched, so this is fully reversible.
+ - The firmware has a valid checksum, so the charger's own updater accepts it
+   exactly like a factory image.
+ - A short press registers when you RELEASE the button (that's how the charger
+   tells a short press from a long press), so it isn't instant-on-press.
