@@ -1,0 +1,52 @@
+ISDT E625 Custom Firmware
+=========================
+
+This project is an UNOFFICIAL, community-made modification. It is not affiliated
+with, authorized by, or endorsed by ShenZhen ISDT Technology Co., Ltd. ("ISDT").
+
+The MIT License in the LICENSE file applies ONLY to the original work in this
+repository authored by the project maintainer (Smokey0517) -- namely the
+firmware-patching tools, the documentation, and the specific binary patches
+developed here. It does NOT grant any rights to the third-party components
+listed below, which remain the property of their respective owners.
+
+
+Third-party components
+----------------------
+
+1. ISDT E625 firmware (files "Firmware.fwd", "REVERT_stock_Firmware.fwd",
+   "E625_app_0x1000.bin", and any decrypted images)
+   - Copyright (c) ISDT. All rights reserved.
+   - The custom firmware in this repository is a DERIVATIVE WORK created by
+     modifying ISDT's factory firmware (v1.1.0.16). The underlying firmware is
+     ISDT's copyrighted software and is included here only to enable
+     interoperability and user modification of hardware the user owns.
+
+2. "ISD Go.exe" (the updater) and "ISD Go.exe.config"
+   - Copyright (c) ISDT. All rights reserved.
+   - The copy distributed here is ISDT's updater with a small number of
+     instructions modified (its internet-download step disabled and its
+     firmware path changed) so that it flashes a local file. It remains ISDT's
+     copyrighted software; only ISDT's original binary was altered.
+
+3. Newtonsoft.Json.dll
+   - Copyright (c) James Newton-King.
+   - Licensed under the MIT License. Redistributed unmodified as a runtime
+     dependency of the updater.
+
+Trademarks
+----------
+
+"ISDT" and "BattGO" are trademarks of ShenZhen ISDT Technology Co., Ltd.
+"VIFLY" and "WhoopStor" are trademarks of VIFLY. All other trademarks are the
+property of their respective owners. They are used in this repository only for
+identification and compatibility description (nominative use), and their use
+does not imply any endorsement.
+
+Disclaimer
+----------
+
+Flashing custom firmware voids your warranty and is done entirely at your own
+risk, including the risk of battery fire from incorrect charge settings. The
+software is provided "as is", without warranty of any kind. If you do not accept
+these terms and the applicable copyrights, do not use these files.

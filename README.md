@@ -188,12 +188,29 @@ python isdt_fwd_tool.py encrypt  <in.bin>  <out.fwd> # recompute checksum + re-e
 
 ---
 
+## License
+
+The original work in this repository — the firmware‑patching tool
+(`isdt_fwd_tool.py`), the documentation, and the specific binary patches
+developed here — is licensed under the [MIT License](LICENSE).
+
+The MIT License does **not** cover the third‑party components. The custom
+firmware is a **derivative work** of ISDT's factory firmware, and the patched
+`ISD Go.exe` is ISDT's updater with a few instructions modified — both remain
+ISDT's copyrighted software, included here only to enable interoperability and
+modification of hardware you own. `Newtonsoft.Json.dll` is © James Newton‑King,
+MIT‑licensed, and redistributed unmodified. See [`NOTICE`](NOTICE) for the full
+breakdown.
+
 ## Disclaimer
 
-This is an unofficial, community modification. It is **not** affiliated with or
-endorsed by ISDT. Flashing custom firmware voids your warranty and is done
-**entirely at your own risk** — including the risk of battery fire from
-incorrect charge settings. No warranty of any kind is provided.
+This is an **unofficial, community modification**. It is **not** affiliated
+with, authorized by, or endorsed by ISDT. Flashing custom firmware voids your
+warranty and is done **entirely at your own risk** — including the risk of
+battery fire from incorrect charge settings. The software is provided "as is",
+with no warranty of any kind.
 
-"ISDT", "BattGO", and "VIFLY" are trademarks of their respective owners and are
-used here only for identification.
+"ISDT" and "BattGO" are trademarks of ShenZhen ISDT Technology Co., Ltd.;
+"VIFLY" and "WhoopStor" are trademarks of VIFLY. All trademarks are the property
+of their respective owners and are used here only for identification and
+compatibility (nominative use), without implying endorsement.
